@@ -60,8 +60,22 @@ npm run lint           # All files pass linting.
 1. `chore: add ESLint and format scripts`: configuración
 2. `style: format codebase with prettier`: solo formato
 
+### 6. Hooks pre-commit (husky + lint-staged)
+
+```bash
+npm i -D husky lint-staged
+npx husky init
+```
+
+- `.husky/pre-commit` ejecuta `npx lint-staged`. Se reemplazó el `npm test` que crea
+  `husky init` por defecto: correr toda la suite en cada commit es lento.
+- `lint-staged` en `package.json`: `*.{ts,html}` → `eslint --fix` + `prettier --write`;
+  `*.{json,md,scss,css,js}` → `prettier --write`. Solo toca los archivos en stage.
+- El script `prepare: husky` activa los hooks con `npm install` en un clon nuevo.
+- Probado: un `.ts` con una variable sin usar bloquea el commit.
+- Saltar el hook en una emergencia: `git commit --no-verify` (evitarlo).
+
 ## Decidido no hacer (por ahora)
 
-- **husky + lint-staged** (hooks pre-commit): útil, pero es opcional. Añadir cuando haya más
-  de una persona o aparezcan commits sin formatear.
 - **Reglas ESLint propias**: se parte de las recomendadas; se ajustan cuando duela.
+- **Tests en el hook**: pertenecen a CI, no al pre-commit.
