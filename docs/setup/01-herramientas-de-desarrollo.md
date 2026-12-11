@@ -75,6 +75,24 @@ npx husky init
 - Probado: un `.ts` con una variable sin usar bloquea el commit.
 - Saltar el hook en una emergencia: `git commit --no-verify` (evitarlo).
 
+### 7. TypeScript más estricto (tomado de `meolivares06/front-end-challenge`)
+
+Referencia: rama `feat/isrc-tracks`, carpeta `frontend/`. Se tomó **solo lo que no impone
+arquitectura**; no se copiaron los `paths` (`@shared`, `@features`) ni las reglas de fronteras
+de `eslint.config.js`.
+
+| Opción                           | Qué hace                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------- |
+| `strict`                         | Explícito (TS 6 ya lo activa por defecto; así queda a la vista).          |
+| `noUncheckedIndexedAccess`       | `arr[0]` y `obj[key]` pasan a `T \| undefined`.                           |
+| `exactOptionalPropertyTypes`     | `a?: string` no acepta `undefined` explícito.                             |
+| `verbatimModuleSyntax`           | Obliga a `import type` para los tipos.                                    |
+| `strictTemplates` (Angular)      | Verificación estricta de tipos en plantillas.                             |
+| ESLint `consistent-type-imports` | Auto-corrige a `import { type X }`; necesaria por `verbatimModuleSyntax`. |
+
+`ng lint --fix` convirtió los imports de tipos en `app.config.ts` y `app.routes.ts`.
+Verificado: `lint`, `format:check`, `ng build` y `ng test` pasan.
+
 ## Decidido no hacer (por ahora)
 
 - **Reglas ESLint propias**: se parte de las recomendadas; se ajustan cuando duela.
