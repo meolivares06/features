@@ -37,7 +37,8 @@ export class RouterNavigator implements Navigator {
   }
 
   navigate(route: string): void {
-    void this.router.navigateByUrl(route);
+    // el error ya se expone en `status`; aquí solo se evita el rechazo suelto
+    this.router.navigateByUrl(route).catch(() => undefined);
   }
 
   retry(): void {
