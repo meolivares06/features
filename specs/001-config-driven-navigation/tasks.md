@@ -39,10 +39,10 @@ historia se escriben primero y deben fallar antes de implementar.
 
 **⚠️ CRITICAL**: ninguna historia empieza antes de terminar esta fase
 
-- [ ] T004 [P] Crear los tipos de config en src/app/core/navigation/models/nav-item.model.ts según contracts/nav-config.md: `NavItemBase<K>`, `PageItemConfig`, `GroupItemConfig` y la unión `NavItemConfig` (data-model.md `NavItemConfig.id`, `NavItemConfig.label`, `NavItemConfig.icon`, `NavItemConfig.order`, `NavItemConfig.kind`, `PageItemConfig.route` como `` `/${string}` ``, `GroupItemConfig.children`)
-- [ ] T005 [P] Crear `MenuNode` en src/app/core/navigation/models/menu-node.model.ts (data-model.md `MenuNode.id`, `MenuNode.label`, `MenuNode.route`, `MenuNode.children`, `MenuNode.component`, `MenuNode.inputs`)
-- [ ] T006 [P] Crear `ConfigIssue` en src/app/core/navigation/models/config-issue.model.ts (data-model.md `ConfigIssue.itemId`, `ConfigIssue.problem`, `ConfigIssue.message`)
-- [ ] T007 [P] Crear los 7 puertos con su `InjectionToken` tipado en src/app/core/navigation/ports/ (`nav-config-source.port.ts`, `nav-item-handler.port.ts`, `nav-registry.port.ts`, `invalid-config-policy.port.ts`, `navigator.port.ts`, `document-title.port.ts`, `nav-store.port.ts`), con las firmas exactas de contracts/ports.md
+- [x] T004 [P] Crear los tipos de config en src/app/core/navigation/models/nav-item.model.ts según contracts/nav-config.md: `NavItemBase<K>`, `PageItemConfig`, `GroupItemConfig` y la unión `NavItemConfig` (data-model.md `NavItemConfig.id`, `NavItemConfig.label`, `NavItemConfig.icon`, `NavItemConfig.order`, `NavItemConfig.kind`, `PageItemConfig.route` como `` `/${string}` ``, `GroupItemConfig.children`)
+- [x] T005 [P] Crear `MenuNode` en src/app/core/navigation/models/menu-node.model.ts (data-model.md `MenuNode.id`, `MenuNode.label`, `MenuNode.route`, `MenuNode.children`, `MenuNode.component`, `MenuNode.inputs`)
+- [x] T006 [P] Crear `ConfigIssue` en src/app/core/navigation/models/config-issue.model.ts (data-model.md `ConfigIssue.itemId`, `ConfigIssue.problem`, `ConfigIssue.message`)
+- [x] T007 [P] Crear los 7 puertos con su `InjectionToken` tipado en src/app/core/navigation/ports/ (`nav-config-source.port.ts`, `nav-item-handler.port.ts`, `nav-registry.port.ts`, `invalid-config-policy.port.ts`, `navigator.port.ts`, `document-title.port.ts`, `nav-store.port.ts`), con las firmas exactas de contracts/ports.md
 - [ ] T008 [P] Test de `HandlerRegistry` en src/app/core/navigation/adapters/handler-registry.spec.ts: resuelve por `kind`, devuelve `undefined` para un kind desconocido y lanza error si dos handlers declaran el mismo `kind`
 - [ ] T009 Implementar `HandlerRegistry` (implementa `NavRegistry`, inyecta `NAV_ITEM_HANDLERS`) en src/app/core/navigation/adapters/handler-registry.ts
 - [ ] T010 [P] Implementar `StaticNavConfigSource` (devuelve `of(config)` desde un token interno `NAV_STATIC_CONFIG`) en src/app/core/navigation/adapters/static-nav-config-source.ts
