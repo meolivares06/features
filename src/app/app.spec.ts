@@ -14,10 +14,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should not render the CLI placeholder', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, features');
+    expect(compiled.querySelector('h1')).toBeNull();
+    expect(compiled.querySelector('main')).toBeNull();
   });
 });

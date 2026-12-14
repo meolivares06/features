@@ -27,9 +27,9 @@ historia se escriben primero y deben fallar antes de implementar.
 
 **Purpose**: dependencias y estructura de carpetas
 
-- [ ] T001 Agregar `@axe-core/playwright` como devDependency en package.json (research.md R10)
-- [ ] T002 [P] Crear las carpetas `models/`, `ports/`, `domain/`, `handlers/`, `adapters/`, `store/` y `ui/` en src/app/core/navigation/, y src/app/demo/
-- [ ] T003 [P] Reemplazar el placeholder del CLI en src/app/app.html por un template vacío y quitar la signal `title` de src/app/app.ts; actualizar src/app/app.spec.ts para que no espere el placeholder
+- [x] T001 Agregar `@axe-core/playwright` como devDependency en package.json (research.md R10)
+- [x] T002 [P] Crear las carpetas `models/`, `ports/`, `domain/`, `handlers/`, `adapters/`, `store/` y `ui/` en src/app/core/navigation/, y src/app/demo/
+- [x] T003 [P] Reemplazar el placeholder del CLI en src/app/app.html por un template vacío y quitar la signal `title` de src/app/app.ts; actualizar src/app/app.spec.ts para que no espere el placeholder
 
 ---
 
