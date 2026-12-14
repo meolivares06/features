@@ -49,3 +49,6 @@ Thumbs.db
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Fábrica de PRs: estado local
+.fabrica/estado/
