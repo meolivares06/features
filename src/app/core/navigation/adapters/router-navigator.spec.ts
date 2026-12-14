@@ -83,4 +83,25 @@ describe('RouterNavigator', () => {
     expect(navigator.status()).toBe('idle');
     expect(router.url).toBe('/rota');
   });
+
+  it('retry() que vuelve a fallar deja status en error sin rechazo sin manejar', async () => {
+    const { navigator, router } = setup([
+      { path: 'rota', loadComponent: () => Promise.reject(new Error('sin red')) },
+    ]);
+    const rejections: unknown[] = [];
+    const onRejection = (e: PromiseRejectionEvent) => rejections.push(e.reason);
+    addEventListener('unhandledrejection', onRejection);
+
+    try {
+      await router.navigateByUrl('/rota').catch(() => undefined);
+      navigator.retry();
+      await tick();
+      await tick();
+    } finally {
+      removeEventListener('unhandledrejection', onRejection);
+    }
+
+    expect(navigator.status()).toBe('error');
+    expect(rejections).toEqual([]);
+  });
 });
