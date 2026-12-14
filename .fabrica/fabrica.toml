@@ -24,7 +24,7 @@ marcadores_debilitamiento = [
   '\.(skip|only)\s*\(', '\btest\.fixme\s*\(',
 ]
 puntuales = [
-  { glob = "src/**/*.spec.ts", cmd = "npx ng test --watch=false --include {archivos}", timeout_s = 300 },
+  { glob = "src/**/*.spec.ts", cmd = '''node -e "const a=process.argv.slice(1).flatMap(f=>['--include',f]);process.exit(require('child_process').spawnSync('npx',['ng','test','--watch=false',...a],{stdio:'inherit',shell:true}).status)" {archivos}''', timeout_s = 300 },
   { glob = "e2e/**/*.spec.ts", cmd = "npx playwright test {archivos}", timeout_s = 600 },
 ]
 
