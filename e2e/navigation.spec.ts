@@ -19,6 +19,7 @@ test('flujo plano: Inicio y Clientes', async ({ page }) => {
 
   await page.goto('/inicio');
   await links.nth(1).click();
+  await expect(page).toHaveURL(/\/clientes$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/inicio$/);
   await expect(links.nth(0)).toHaveAttribute('aria-current', 'page');
