@@ -42,27 +42,27 @@ Reglas de producción (política lenient):
 - Id duplicado → se conserva la primera aparición (recorrido en profundidad).
 - Grupo que queda sin hijos válidos → se omite y se reporta `empty-group`.
 
-## MenuNode (modelo de vista, producido por un handler)
+## MenuNode (modelo del nodo, producido por un handler; sin visual)
 
-| Campo       | Tipo                      | Descripción                                          |
-| ----------- | ------------------------- | ---------------------------------------------------- |
-| `id`        | `string`                  | Id de la opción.                                     |
-| `label`     | `string`                  | Etiqueta.                                            |
-| `route`     | `string \| null`          | Ruta destino si es navegable; `null` en grupos.      |
-| `children`  | `readonly MenuNode[]`     | Hijos ya validados y ordenados (vacío en páginas).   |
-| `component` | `Type<unknown>`           | Componente que pinta el nodo en el menú.             |
-| `inputs`    | `Record<string, unknown>` | Inputs para ese componente (incluye el propio nodo). |
+| Campo      | Tipo                  | Descripción                                        |
+| ---------- | --------------------- | -------------------------------------------------- |
+| `id`       | `string`              | Id de la opción.                                   |
+| `label`    | `string`              | Etiqueta.                                          |
+| `route`    | `string \| null`      | Ruta destino si es navegable; `null` en grupos.    |
+| `children` | `readonly MenuNode[]` | Hijos ya validados y ordenados (vacío en páginas). |
+| `kind`     | `string`              | Tipo de opción; la visual decide cómo pintarlo.    |
+| `icon`     | `string               | undefined`                                         | Nombre del icono, si la opción lo tiene. |
 
 ## NavigationState (estado del store, derivado)
 
-| Campo        | Tipo                                     | Origen                                                                  |
-| ------------ | ---------------------------------------- | ----------------------------------------------------------------------- |
-| `tree`       | `Signal<readonly MenuNode[]>`            | Config → validación → handlers → orden.                                 |
-| `issues`     | `Signal<readonly ConfigIssue[]>`         | Validación; la política decide si se muestran.                          |
-| `showErrors` | `Signal<boolean>`                        | `true` solo con política strict y `issues` no vacío.                    |
-| `activeId`   | `Signal<string \| null>`                 | `findActive(tree, url)`: prefijo por segmentos, gana la más específica. |
-| `expanded`   | `WritableSignal<ReadonlySet<string>>`    | `linkedSignal`: ancestros del activo + toggles del usuario.             |
-| `status`     | `Signal<'idle' \| 'loading' \| 'error'>` | Del puerto `NAV_NAVIGATOR`.                                             |
+| Campo        | Tipo                                     | Origen                                                                                                   |
+| ------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `tree`       | `Signal<readonly MenuNode[]>`            | Config → validación → handlers → orden.                                                                  |
+| `issues`     | `Signal<readonly ConfigIssue[]>`         | Validación; la política decide si se muestran.                                                           |
+| `showErrors` | `Signal<boolean>`                        | `true` solo con política strict y `issues` no vacío.                                                     |
+| `activeId`   | `Signal<string \| null>`                 | `findActive(tree, url)`: prefijo por segmentos, gana la más específica.                                  |
+| `expanded`   | `WritableSignal<ReadonlySet<string>>`    | `signal` + `computed` (sin `linkedSignal`, compatible con Angular 17.3): ancestros del activo + toggles. |
+| `status`     | `Signal<'idle' \| 'loading' \| 'error'>` | Del puerto `NAV_NAVIGATOR`.                                                                              |
 
 ### Transiciones
 
