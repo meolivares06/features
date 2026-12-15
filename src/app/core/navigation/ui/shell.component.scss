@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+}
+
+nav {
+  padding: 1rem;
+  border-right: 1px solid #767676;
+}
+
+main {
+  flex: 1;
+  padding: 1rem;
+}
