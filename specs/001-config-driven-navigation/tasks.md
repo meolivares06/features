@@ -103,10 +103,10 @@ Ventas activa y Reportes expandido; clic en Reportes lo colapsa sin cambiar el c
 
 ### Implementation for User Story 2
 
-- [ ] T032 [P] [US2] Crear `GroupNodeComponent` en src/app/core/navigation-ui/group-node.component.ts: `<button aria-expanded aria-controls>` que llama a `store.toggle(id)` y, si está expandido, la lista de hijos con `NavMenuComponent` (Composite); nunca navega (FR-015)
-- [ ] T033 [US2] Implementar `GroupHandler` (`NavItemHandler<GroupItemConfig>`, `kind: 'group'`) en src/app/core/navigation/handlers/group.handler.ts: `toMenuNode` con `kind: 'group'`, `route: null` y los `children` recibidos, sin componente (la visual lo pinta por `kind`) (data-model.md `GroupItemConfig.children`, `MenuNode.route`)
-- [ ] T034 [US2] Agregar `expanded` (con `signal` y `computed`, sin `linkedSignal`: Angular 17.3 no lo tiene; ancestros del activo más los toggles del usuario) y `toggle(groupId)` a src/app/core/navigation/store/nav-signal-store.ts (data-model.md `NavigationState.expanded`)
-- [ ] T035 [US2] Registrar `GroupHandler` (multi) en src/app/core/navigation/navigation.providers.ts y su renderer `group` → `GroupNodeComponent` en src/app/core/navigation-ui/navigation-ui.providers.ts
+- [ ] T032 [P] [US2] Crear `GroupNodeComponent` en src/app/core/navigation/handlers/group-node.component.ts: `<button aria-expanded aria-controls>` que llama a `store.toggle(id)` y, si está expandido, la lista de hijos con `NavMenuComponent` (Composite); nunca navega (FR-015)
+- [ ] T033 [US2] Implementar `GroupHandler` (`NavItemHandler<GroupItemConfig>`, `kind: 'group'`) en src/app/core/navigation/handlers/group.handler.ts: `toMenuNode` con `route: null`, los `children` recibidos y `component: GroupNodeComponent` (data-model.md `GroupItemConfig.children`, `MenuNode.route`)
+- [ ] T034 [US2] Agregar `expanded` (`linkedSignal` desde los `ancestorIds` del activo) y `toggle(groupId)` a src/app/core/navigation/store/nav-signal-store.ts (data-model.md `NavigationState.expanded`)
+- [ ] T035 [US2] Registrar `GroupHandler` (multi) en src/app/core/navigation/navigation.providers.ts
 - [ ] T036 [P] [US2] Crear las páginas de demo `VentasPage` y `StockPage` en src/app/demo/ y sus rutas `reportes/ventas` y `reportes/stock` en src/app/app.routes.ts
 - [ ] T037 [US2] Agregar el grupo Reportes (Ventas, Stock) a src/app/nav.config.ts (FR-022)
 
@@ -135,8 +135,8 @@ duplicado y grupo vacío produce los 3 problemas con su opción.
 - [ ] T042 [US3] Completar la validación de src/app/core/navigation/domain/build-menu.ts: problemas generales (`unknown-kind`, `duplicate-id`, `empty-group`, etiqueta vacía), problemas de `handler.validate`, omisión de opciones inválidas, y `PageHandler.validate` en src/app/core/navigation/handlers/page.handler.ts sin reglas extra (data-model.md `ConfigIssue.problem`, `NavItemConfig.label`, `GroupItemConfig.children`)
 - [ ] T043 [P] [US3] Implementar `StrictConfigPolicy` y `LenientConfigPolicy` (implementan `InvalidConfigPolicy`) en src/app/core/navigation/adapters/strict-config-policy.ts y src/app/core/navigation/adapters/lenient-config-policy.ts (research.md R2)
 - [ ] T044 [US3] Agregar `issues`, `showErrors` y la llamada a `policy.report(issues)` en src/app/core/navigation/store/nav-signal-store.ts
-- [ ] T045 [P] [US3] Crear `ConfigErrorsComponent` en src/app/core/navigation-ui/config-errors.component.ts: lista cada `ConfigIssue` con opción y mensaje, con `role="alert"` y encabezado
-- [ ] T046 [US3] Mostrar `ConfigErrorsComponent` en src/app/core/navigation-ui/shell.component.ts cuando `store.showErrors()` es `true`
+- [ ] T045 [P] [US3] Crear `ConfigErrorsComponent` en src/app/core/navigation/ui/config-errors.component.ts: lista cada `ConfigIssue` con opción y mensaje, con `role="alert"` y encabezado
+- [ ] T046 [US3] Mostrar `ConfigErrorsComponent` en src/app/core/navigation/ui/shell.component.ts cuando `store.showErrors()` es `true`
 - [ ] T047 [US3] Ligar `NAV_INVALID_CONFIG_POLICY` con `isDevMode() ? StrictConfigPolicy : LenientConfigPolicy` en src/app/core/navigation/navigation.providers.ts
 
 **Checkpoint**: config inválida controlada en ambos modos; extensión por tipo verificada
@@ -161,8 +161,8 @@ violaciones.
 
 - [ ] T050 [P] [US4] Implementar `AngularDocumentTitle` (implementa `DocumentTitle`, único archivo que inyecta `Title`) en src/app/core/navigation/adapters/angular-document-title.ts y ligarlo a `NAV_DOCUMENT_TITLE` en src/app/core/navigation/navigation.providers.ts
 - [ ] T051 [US4] En src/app/core/navigation/store/nav-signal-store.ts, actualizar el título con la etiqueta de la opción activa cuando cambia (FR-019)
-- [ ] T052 [US4] En src/app/core/navigation-ui/shell.component.ts, mover el foco a `<main id="contenido">` tras cada navegación terminada (`afterNextRender` al cambiar `store.activeId`/URL), agregar el enlace "Saltar al contenido" y el botón "Menú" con `aria-expanded`/`aria-controls` y estado local; cerrar el menú al navegar en pantalla chica (research.md R8, R9)
-- [ ] T053 [US4] Estilos del shell en src/app/core/navigation-ui/shell.component.ts (o su `.scss`): layout menú + centro, breakpoint `48rem`, foco visible y contraste AA en estado activo (`aria-current`) y hover
+- [ ] T052 [US4] En src/app/core/navigation/ui/shell.component.ts, mover el foco a `<main id="contenido">` tras cada navegación terminada (`afterNextRender` al cambiar `store.activeId`/URL), agregar el enlace "Saltar al contenido" y el botón "Menú" con `aria-expanded`/`aria-controls` y estado local; cerrar el menú al navegar en pantalla chica (research.md R8, R9)
+- [ ] T053 [US4] Estilos del shell en src/app/core/navigation/ui/shell.component.ts (o su `.scss`): layout menú + centro, breakpoint `48rem`, foco visible y contraste AA en estado activo (`aria-current`) y hover
 
 **Checkpoint**: todas las historias funcionan y cumplen accesibilidad
 
@@ -176,22 +176,6 @@ violaciones.
 
 ---
 
-## Phase 8: Refactor, núcleo sin visual (hacer antes de US2)
-
-**Purpose**: el mecanismo se aportará a onesystem (Angular 17.3) y debe inyectarse en cualquier visual. El núcleo (`src/app/core/navigation/`) no contiene componentes ni APIs posteriores a Angular 17.3; la visual por defecto vive aparte en `src/app/core/navigation-ui/` y elige el componente por `kind`. Los permisos quedan fuera, con el punto de extensión abierto.
-
-- [ ] T057 [P] Ampliar src/app/core/navigation/domain/build-menu.spec.ts y src/app/core/navigation/store/nav-signal-store.spec.ts: los nodos del árbol traen `kind`, `icon`, `route` y `children`, y no traen `component` ni `inputs` (data-model.md `MenuNode`)
-- [ ] T058 [P] Test de arquitectura en src/app/core/navigation/navigation.arquitectura.spec.ts: ningún archivo del núcleo (salvo los `*.spec.ts`) contiene `@Component`, `@Service`, `linkedSignal`, `NgComponentOutlet` ni `Type<unknown>`; leer los fuentes con `import.meta.glob` en modo `?raw` o el mecanismo equivalente que ya exista en el proyecto
-- [ ] T059 [P] Test de la visual en src/app/core/navigation-ui/nav-menu.component.spec.ts: `NavMenuComponent` pinta cada nodo con el componente registrado para su `kind` en `NAV_NODE_RENDERERS` y omite sin error un `kind` sin renderer
-- [ ] T060 Quitar `component` e `inputs` de `MenuNode` en src/app/core/navigation/models/menu-node.model.ts, agregar `kind` e `icon`, y ajustar `PageHandler` en src/app/core/navigation/handlers/page.handler.ts
-- [ ] T061 Crear src/app/core/navigation-ui/: mover ahí `ui/nav-menu.component.ts`, `ui/shell.component.ts`, sus estilos y `handlers/page-node.component.ts`; crear el token `NAV_NODE_RENDERERS` (`Record<string, Type<unknown>>`) y `provideNavigationUi()` en src/app/core/navigation-ui/navigation-ui.providers.ts con el renderer `page`; `NavMenuComponent` resuelve el componente por `kind`; registrar `provideNavigationUi()` en src/app/app.config.ts
-- [ ] T062 [P] Reemplazar `@Service({ autoProvided: false })` por `@Injectable()` en `HandlerRegistry`, `RouterNavigator`, `StaticNavConfigSource`, `PageHandler` y `NavSignalStore` (compatibilidad con Angular 17.3)
-- [ ] T063 [P] Actualizar docs/arquitectura/01-navegacion-config-driven.md: núcleo sin visual, capa `navigation-ui` y cómo conectar un menú propio a `NAV_STORE`
-
-**Checkpoint**: el núcleo no depende de ningún componente; la visual es reemplazable.
-
----
-
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -199,8 +183,7 @@ violaciones.
 - **Setup (Phase 1)**: sin dependencias
 - **Foundational (Phase 2)**: depende de Setup; bloquea todas las historias
 - **US1 (Phase 3)**: depende de Foundational
-- **Refactor (Phase 8)**: depende de US1; **se hace antes de US2** (núcleo sin visual, Angular 17.3)
-- **US2, US3, US4 (Phases 4–6)**: dependen del refactor (usan el store y la visual que deja); entre sí son independientes
+- **US2, US3, US4 (Phases 4–6)**: dependen de US1 (usan el store, el menú y el shell que crea US1); entre sí son independientes
 - **Polish (Phase 7)**: después de las historias que se quieran entregar
 
 ### Dentro de cada historia
