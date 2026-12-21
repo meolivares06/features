@@ -116,6 +116,8 @@ Ventas activa y Reportes expandido; clic en Reportes lo colapsa sin cambiar el c
 
 ## Phase 5: User Story 3 - El integrador agrega opciones y tipos sin tocar el núcleo (Priority: P2)
 
+> **Backlog (2026-12-21):** no se implementa en esta entrega; la entrega mínima es Setup, Foundational, US1, US2, US4 y Polish. US3 sigue aquí para una entrega posterior.
+
 **Goal**: config inválida detectada (pantalla de error en desarrollo, omitir y registrar en
 producción) y tipos nuevos sin editar menú, shell, store ni registry.
 
