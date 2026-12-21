@@ -87,23 +87,7 @@ cada una y verificar URL, contenido, opción activa y atrás del navegador.
 
 ---
 
-## Phase 4: Refactor, núcleo sin visual (hacer antes de US2)
-
-**Purpose**: el mecanismo se aportará a onesystem (Angular 17.3) y debe inyectarse en cualquier visual. El núcleo (`src/app/core/navigation/`) no contiene componentes ni APIs posteriores a Angular 17.3; la visual por defecto vive aparte en `src/app/core/navigation-ui/` y elige el componente por `kind`. Los permisos quedan fuera, con el punto de extensión abierto.
-
-- [ ] T057 [P] Ampliar src/app/core/navigation/domain/build-menu.spec.ts y src/app/core/navigation/store/nav-signal-store.spec.ts: los nodos del árbol traen `kind`, `icon`, `route` y `children`, y no traen `component` ni `inputs` (data-model.md `MenuNode`)
-- [ ] T058 [P] Test de arquitectura en src/app/core/navigation/navigation.arquitectura.spec.ts: ningún archivo del núcleo (salvo los `*.spec.ts`) contiene `@Component`, `@Service`, `linkedSignal`, `NgComponentOutlet` ni `Type<unknown>`; leer los fuentes con `import.meta.glob` en modo `?raw` o el mecanismo equivalente que ya exista en el proyecto
-- [ ] T059 [P] Test de la visual en src/app/core/navigation-ui/nav-menu.component.spec.ts: `NavMenuComponent` pinta cada nodo con el componente registrado para su `kind` en `NAV_NODE_RENDERERS` y omite sin error un `kind` sin renderer
-- [ ] T060 Quitar `component` e `inputs` de `MenuNode` en src/app/core/navigation/models/menu-node.model.ts, agregar `kind` e `icon`, y ajustar `PageHandler` en src/app/core/navigation/handlers/page.handler.ts
-- [ ] T061 Crear src/app/core/navigation-ui/: mover ahí `ui/nav-menu.component.ts`, `ui/shell.component.ts`, sus estilos y `handlers/page-node.component.ts`; crear el token `NAV_NODE_RENDERERS` (`Record<string, Type<unknown>>`) y `provideNavigationUi()` en src/app/core/navigation-ui/navigation-ui.providers.ts con el renderer `page`; `NavMenuComponent` resuelve el componente por `kind`; registrar `provideNavigationUi()` en src/app/app.config.ts
-- [ ] T062 [P] Reemplazar `@Service({ autoProvided: false })` por `@Injectable()` en `HandlerRegistry`, `RouterNavigator`, `StaticNavConfigSource`, `PageHandler` y `NavSignalStore` (compatibilidad con Angular 17.3)
-- [ ] T063 [P] Actualizar docs/arquitectura/01-navegacion-config-driven.md: núcleo sin visual, capa `navigation-ui` y cómo conectar un menú propio a `NAV_STORE`
-
-**Checkpoint**: el núcleo no depende de ningún componente; la visual es reemplazable.
-
----
-
-## Phase 5: User Story 2 - Menú jerárquico y enlaces directos (Priority: P2)
+## Phase 4: User Story 2 - Menú jerárquico y enlaces directos (Priority: P2)
 
 **Goal**: grupos anidados que se expanden y colapsan; un deep link expande los grupos de la
 opción activa.
@@ -130,7 +114,7 @@ Ventas activa y Reportes expandido; clic en Reportes lo colapsa sin cambiar el c
 
 ---
 
-## Phase 6: User Story 3 - El integrador agrega opciones y tipos sin tocar el núcleo (Priority: P2)
+## Phase 5: User Story 3 - El integrador agrega opciones y tipos sin tocar el núcleo (Priority: P2)
 
 **Goal**: config inválida detectada (pantalla de error en desarrollo, omitir y registrar en
 producción) y tipos nuevos sin editar menú, shell, store ni registry.
@@ -159,7 +143,7 @@ duplicado y grupo vacío produce los 3 problemas con su opción.
 
 ---
 
-## Phase 7: User Story 4 - Navegación accesible y adaptable (Priority: P2)
+## Phase 6: User Story 4 - Navegación accesible y adaptable (Priority: P2)
 
 **Goal**: foco y título al abrir una opción, menú colapsable en pantalla chica, 0 violaciones
 AXE.
@@ -184,11 +168,27 @@ violaciones.
 
 ---
 
-## Phase 8: Polish & Cross-Cutting Concerns
+## Phase 7: Polish & Cross-Cutting Concerns
 
 - [ ] T054 [P] Actualizar docs/arquitectura/01-navegacion-config-driven.md si los nombres finales difieren de la propuesta (puertos `NAV_NAVIGATOR`, `NAV_DOCUMENT_TITLE`, `NAV_INVALID_CONFIG_POLICY`)
 - [ ] T055 [P] Verificar que ninguna clase concreta del mecanismo se importe para inyectar fuera de src/app/core/navigation/navigation.providers.ts (grep de `inject(` contra clases; constitución, Restricciones)
 - [ ] T056 Correr la verificación automática de quickstart.md (lint, tsc app y e2e, `ng test --watch=false`, `npm run e2e`) y la verificación manual de specs/001-config-driven-navigation/quickstart.md
+
+---
+
+## Phase 8: Refactor, núcleo sin visual (hacer antes de US2)
+
+**Purpose**: el mecanismo se aportará a onesystem (Angular 17.3) y debe inyectarse en cualquier visual. El núcleo (`src/app/core/navigation/`) no contiene componentes ni APIs posteriores a Angular 17.3; la visual por defecto vive aparte en `src/app/core/navigation-ui/` y elige el componente por `kind`. Los permisos quedan fuera, con el punto de extensión abierto.
+
+- [ ] T057 [P] Ampliar src/app/core/navigation/domain/build-menu.spec.ts y src/app/core/navigation/store/nav-signal-store.spec.ts: los nodos del árbol traen `kind`, `icon`, `route` y `children`, y no traen `component` ni `inputs` (data-model.md `MenuNode`)
+- [ ] T058 [P] Test de arquitectura en src/app/core/navigation/navigation.arquitectura.spec.ts: ningún archivo del núcleo (salvo los `*.spec.ts`) contiene `@Component`, `@Service`, `linkedSignal`, `NgComponentOutlet` ni `Type<unknown>`; leer los fuentes con `import.meta.glob` en modo `?raw` o el mecanismo equivalente que ya exista en el proyecto
+- [ ] T059 [P] Test de la visual en src/app/core/navigation-ui/nav-menu.component.spec.ts: `NavMenuComponent` pinta cada nodo con el componente registrado para su `kind` en `NAV_NODE_RENDERERS` y omite sin error un `kind` sin renderer
+- [ ] T060 Quitar `component` e `inputs` de `MenuNode` en src/app/core/navigation/models/menu-node.model.ts, agregar `kind` e `icon`, y ajustar `PageHandler` en src/app/core/navigation/handlers/page.handler.ts
+- [ ] T061 Crear src/app/core/navigation-ui/: mover ahí `ui/nav-menu.component.ts`, `ui/shell.component.ts`, sus estilos y `handlers/page-node.component.ts`; crear el token `NAV_NODE_RENDERERS` (`Record<string, Type<unknown>>`) y `provideNavigationUi()` en src/app/core/navigation-ui/navigation-ui.providers.ts con el renderer `page`; `NavMenuComponent` resuelve el componente por `kind`; registrar `provideNavigationUi()` en src/app/app.config.ts
+- [ ] T062 [P] Reemplazar `@Service({ autoProvided: false })` por `@Injectable()` en `HandlerRegistry`, `RouterNavigator`, `StaticNavConfigSource`, `PageHandler` y `NavSignalStore` (compatibilidad con Angular 17.3)
+- [ ] T063 [P] Actualizar docs/arquitectura/01-navegacion-config-driven.md: núcleo sin visual, capa `navigation-ui` y cómo conectar un menú propio a `NAV_STORE`
+
+**Checkpoint**: el núcleo no depende de ningún componente; la visual es reemplazable.
 
 ---
 
@@ -199,8 +199,8 @@ violaciones.
 - **Setup (Phase 1)**: sin dependencias
 - **Foundational (Phase 2)**: depende de Setup; bloquea todas las historias
 - **US1 (Phase 3)**: depende de Foundational
-- **Refactor (Phase 4)**: depende de US1; **se hace antes de US2** (núcleo sin visual, Angular 17.3)
-- **US2, US3, US4 (Phases 5–7)**: dependen del refactor (usan el store y la visual que deja); entre sí son independientes
+- **Refactor (Phase 8)**: depende de US1; **se hace antes de US2** (núcleo sin visual, Angular 17.3)
+- **US2, US3, US4 (Phases 4–6)**: dependen del refactor (usan el store y la visual que deja); entre sí son independientes
 - **Polish (Phase 7)**: después de las historias que se quieran entregar
 
 ### Dentro de cada historia
