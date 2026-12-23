@@ -28,6 +28,12 @@ describe('findActive', () => {
     expect(findActive(tree, ['reportes', 'ventas', '2026'])?.activeId).toBe('ventas');
   });
 
+  it('devuelve los ancestorIds en grupos anidados de varios niveles', () => {
+    const tree = [node('a', null, [node('b', null, [node('c', '/a/b/c')]), node('d', '/a/d')])];
+    expect(findActive(tree, ['a', 'b', 'c'])).toEqual({ activeId: 'c', ancestorIds: ['a', 'b'] });
+    expect(findActive(tree, ['a', 'd'])).toEqual({ activeId: 'd', ancestorIds: ['a'] });
+  });
+
   it('devuelve null sin coincidencia', () => {
     expect(findActive(clientes, ['otra'])).toBeNull();
     expect(findActive(clientes, [])).toBeNull();
