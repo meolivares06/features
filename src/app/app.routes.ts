@@ -12,6 +12,14 @@ export const routes: Routes = [
     loadComponent: () => import('./demo/cliente-detalle.page').then((m) => m.ClienteDetallePage),
   },
   {
+    path: 'reportes/ventas',
+    loadComponent: () => import('./demo/ventas.page').then((m) => m.VentasPage),
+  },
+  {
+    path: 'reportes/stock',
+    loadComponent: () => import('./demo/stock.page').then((m) => m.StockPage),
+  },
+  {
     path: '**',
     loadComponent: () => import('./demo/not-found.page').then((m) => m.NotFoundPage),
   },

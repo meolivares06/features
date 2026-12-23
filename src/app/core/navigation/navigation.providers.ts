@@ -2,6 +2,7 @@ import { inject, type Provider } from '@angular/core';
 import { HandlerRegistry } from './adapters/handler-registry';
 import { RouterNavigator } from './adapters/router-navigator';
 import { NAV_STATIC_CONFIG, StaticNavConfigSource } from './adapters/static-nav-config-source';
+import { GroupHandler } from './handlers/group.handler';
 import { PageHandler } from './handlers/page.handler';
 import type { NavItemConfig } from './models/nav-item.model';
 import { NAV_CONFIG_SOURCE } from './ports/nav-config-source.port';
@@ -17,6 +18,7 @@ export function provideNavigation(config: readonly NavItemConfig[]): Provider[] 
     { provide: NAV_STATIC_CONFIG, useValue: config },
     { provide: NAV_CONFIG_SOURCE, useClass: StaticNavConfigSource },
     { provide: NAV_ITEM_HANDLERS, useClass: PageHandler, multi: true },
+    { provide: NAV_ITEM_HANDLERS, useClass: GroupHandler, multi: true },
     { provide: NAV_REGISTRY, useClass: HandlerRegistry },
     { provide: NAV_NAVIGATOR, useClass: RouterNavigator },
     NavSignalStore,

@@ -103,12 +103,12 @@ Ventas activa y Reportes expandido; clic en Reportes lo colapsa sin cambiar el c
 
 ### Implementation for User Story 2
 
-- [ ] T032 [P] [US2] Crear `GroupNodeComponent` en src/app/core/navigation/handlers/group-node.component.ts: `<button aria-expanded aria-controls>` que llama a `store.toggle(id)` y, si está expandido, la lista de hijos con `NavMenuComponent` (Composite); nunca navega (FR-015)
-- [ ] T033 [US2] Implementar `GroupHandler` (`NavItemHandler<GroupItemConfig>`, `kind: 'group'`) en src/app/core/navigation/handlers/group.handler.ts: `toMenuNode` con `route: null`, los `children` recibidos y `component: GroupNodeComponent` (data-model.md `GroupItemConfig.children`, `MenuNode.route`)
-- [ ] T034 [US2] Agregar `expanded` (`linkedSignal` desde los `ancestorIds` del activo) y `toggle(groupId)` a src/app/core/navigation/store/nav-signal-store.ts (data-model.md `NavigationState.expanded`)
-- [ ] T035 [US2] Registrar `GroupHandler` (multi) en src/app/core/navigation/navigation.providers.ts
-- [ ] T036 [P] [US2] Crear las páginas de demo `VentasPage` y `StockPage` en src/app/demo/ y sus rutas `reportes/ventas` y `reportes/stock` en src/app/app.routes.ts
-- [ ] T037 [US2] Agregar el grupo Reportes (Ventas, Stock) a src/app/nav.config.ts (FR-022)
+- [x] T032 [P] [US2] Crear `GroupNodeComponent` en src/app/core/navigation/handlers/group-node.component.ts: `<button aria-expanded aria-controls>` que llama a `store.toggle(id)` y, si está expandido, la lista de hijos con `NavMenuComponent` (Composite); nunca navega (FR-015)
+- [x] T033 [US2] Implementar `GroupHandler` (`NavItemHandler<GroupItemConfig>`, `kind: 'group'`) en src/app/core/navigation/handlers/group.handler.ts: `toMenuNode` con `route: null`, los `children` recibidos y `component: GroupNodeComponent` (data-model.md `GroupItemConfig.children`, `MenuNode.route`)
+- [x] T034 [US2] Agregar `expanded` (`linkedSignal` desde los `ancestorIds` del activo) y `toggle(groupId)` a src/app/core/navigation/store/nav-signal-store.ts (data-model.md `NavigationState.expanded`)
+- [x] T035 [US2] Registrar `GroupHandler` (multi) en src/app/core/navigation/navigation.providers.ts
+- [x] T036 [P] [US2] Crear las páginas de demo `VentasPage` y `StockPage` en src/app/demo/ y sus rutas `reportes/ventas` y `reportes/stock` en src/app/app.routes.ts
+- [x] T037 [US2] Agregar el grupo Reportes (Ventas, Stock) a src/app/nav.config.ts (FR-022)
 
 **Checkpoint**: US1 y US2 funcionan; el menú anidado refleja cualquier URL
 
