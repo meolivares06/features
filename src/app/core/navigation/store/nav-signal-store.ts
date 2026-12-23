@@ -1,4 +1,4 @@
-import { computed, inject, Service, signal } from '@angular/core';
+import { computed, inject, linkedSignal, Service, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { buildMenu } from '../domain/build-menu';
@@ -24,18 +24,26 @@ export class NavSignalStore implements NavStorePort {
   readonly tree = computed(() => this.built().tree);
   readonly issues = computed(() => this.built().issues);
   readonly showErrors = signal(false).asReadonly(); // shortcut: política strict llega en US4
-  readonly activeId = computed(
-    () => findActive(this.tree(), this.navigator.segments(this.navigator.url()))?.activeId ?? null,
+  private readonly match = computed(() =>
+    findActive(this.tree(), this.navigator.segments(this.navigator.url())),
   );
-  readonly expanded = signal<ReadonlySet<string>>(new Set()).asReadonly(); // shortcut: grupos en US2
+  readonly activeId = computed(() => this.match()?.activeId ?? null);
+  private readonly expandedState = linkedSignal<ReadonlySet<string>>(
+    () => new Set(this.match()?.ancestorIds),
+  );
+  readonly expanded = this.expandedState.asReadonly();
   readonly status = this.navigator.status;
 
   open(node: MenuNode): void {
     if (node.route) this.navigator.navigate(node.route);
   }
 
-  toggle(): void {
-    // shortcut: sin grupos en US1; se implementa en US2
+  toggle(groupId: string): void {
+    this.expandedState.update((set) => {
+      const next = new Set(set);
+      if (!next.delete(groupId)) next.add(groupId);
+      return next;
+    });
   }
 
   retry(): void {

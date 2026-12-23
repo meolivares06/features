@@ -97,18 +97,18 @@ Ventas activa y Reportes expandido; clic en Reportes lo colapsa sin cambiar el c
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T029 [P] [US2] Ampliar src/app/core/navigation/domain/find-active.spec.ts: devuelve los `ancestorIds` de la opción activa en grupos anidados de varios niveles
-- [ ] T030 [P] [US2] Ampliar src/app/core/navigation/store/nav-signal-store.spec.ts: `expanded` incluye los ancestros del activo al cambiar la URL; `toggle(id)` agrega y quita; un cambio posterior de opción activa vuelve a incluir sus ancestros (research.md R5)
-- [ ] T031 [P] [US2] Ampliar e2e/navigation.spec.ts: clic en Reportes expande sin cambiar URL ni contenido; recargar en `/reportes/ventas` muestra Ventas activa y Reportes expandido; `/no-existe` muestra la vista no encontrado con el menú visible y sin opción activa
+- [x] T029 [P] [US2] Ampliar src/app/core/navigation/domain/find-active.spec.ts: devuelve los `ancestorIds` de la opción activa en grupos anidados de varios niveles
+- [x] T030 [P] [US2] Ampliar src/app/core/navigation/store/nav-signal-store.spec.ts: `expanded` incluye los ancestros del activo al cambiar la URL; `toggle(id)` agrega y quita; un cambio posterior de opción activa vuelve a incluir sus ancestros (research.md R5)
+- [x] T031 [P] [US2] Ampliar e2e/navigation.spec.ts: clic en Reportes expande sin cambiar URL ni contenido; recargar en `/reportes/ventas` muestra Ventas activa y Reportes expandido; `/no-existe` muestra la vista no encontrado con el menú visible y sin opción activa
 
 ### Implementation for User Story 2
 
-- [ ] T032 [P] [US2] Crear `GroupNodeComponent` en src/app/core/navigation/handlers/group-node.component.ts: `<button aria-expanded aria-controls>` que llama a `store.toggle(id)` y, si está expandido, la lista de hijos con `NavMenuComponent` (Composite); nunca navega (FR-015)
-- [ ] T033 [US2] Implementar `GroupHandler` (`NavItemHandler<GroupItemConfig>`, `kind: 'group'`) en src/app/core/navigation/handlers/group.handler.ts: `toMenuNode` con `route: null`, los `children` recibidos y `component: GroupNodeComponent` (data-model.md `GroupItemConfig.children`, `MenuNode.route`)
-- [ ] T034 [US2] Agregar `expanded` (`linkedSignal` desde los `ancestorIds` del activo) y `toggle(groupId)` a src/app/core/navigation/store/nav-signal-store.ts (data-model.md `NavigationState.expanded`)
-- [ ] T035 [US2] Registrar `GroupHandler` (multi) en src/app/core/navigation/navigation.providers.ts
-- [ ] T036 [P] [US2] Crear las páginas de demo `VentasPage` y `StockPage` en src/app/demo/ y sus rutas `reportes/ventas` y `reportes/stock` en src/app/app.routes.ts
-- [ ] T037 [US2] Agregar el grupo Reportes (Ventas, Stock) a src/app/nav.config.ts (FR-022)
+- [x] T032 [P] [US2] Crear `GroupNodeComponent` en src/app/core/navigation/handlers/group-node.component.ts: `<button aria-expanded aria-controls>` que llama a `store.toggle(id)` y, si está expandido, la lista de hijos con `NavMenuComponent` (Composite); nunca navega (FR-015)
+- [x] T033 [US2] Implementar `GroupHandler` (`NavItemHandler<GroupItemConfig>`, `kind: 'group'`) en src/app/core/navigation/handlers/group.handler.ts: `toMenuNode` con `route: null`, los `children` recibidos y `component: GroupNodeComponent` (data-model.md `GroupItemConfig.children`, `MenuNode.route`)
+- [x] T034 [US2] Agregar `expanded` (`linkedSignal` desde los `ancestorIds` del activo) y `toggle(groupId)` a src/app/core/navigation/store/nav-signal-store.ts (data-model.md `NavigationState.expanded`)
+- [x] T035 [US2] Registrar `GroupHandler` (multi) en src/app/core/navigation/navigation.providers.ts
+- [x] T036 [P] [US2] Crear las páginas de demo `VentasPage` y `StockPage` en src/app/demo/ y sus rutas `reportes/ventas` y `reportes/stock` en src/app/app.routes.ts
+- [x] T037 [US2] Agregar el grupo Reportes (Ventas, Stock) a src/app/nav.config.ts (FR-022)
 
 **Checkpoint**: US1 y US2 funcionan; el menú anidado refleja cualquier URL
 
