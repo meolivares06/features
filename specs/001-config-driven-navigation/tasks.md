@@ -97,9 +97,9 @@ Ventas activa y Reportes expandido; clic en Reportes lo colapsa sin cambiar el c
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T029 [P] [US2] Ampliar src/app/core/navigation/domain/find-active.spec.ts: devuelve los `ancestorIds` de la opción activa en grupos anidados de varios niveles
-- [ ] T030 [P] [US2] Ampliar src/app/core/navigation/store/nav-signal-store.spec.ts: `expanded` incluye los ancestros del activo al cambiar la URL; `toggle(id)` agrega y quita; un cambio posterior de opción activa vuelve a incluir sus ancestros (research.md R5)
-- [ ] T031 [P] [US2] Ampliar e2e/navigation.spec.ts: clic en Reportes expande sin cambiar URL ni contenido; recargar en `/reportes/ventas` muestra Ventas activa y Reportes expandido; `/no-existe` muestra la vista no encontrado con el menú visible y sin opción activa
+- [x] T029 [P] [US2] Ampliar src/app/core/navigation/domain/find-active.spec.ts: devuelve los `ancestorIds` de la opción activa en grupos anidados de varios niveles
+- [x] T030 [P] [US2] Ampliar src/app/core/navigation/store/nav-signal-store.spec.ts: `expanded` incluye los ancestros del activo al cambiar la URL; `toggle(id)` agrega y quita; un cambio posterior de opción activa vuelve a incluir sus ancestros (research.md R5)
+- [x] T031 [P] [US2] Ampliar e2e/navigation.spec.ts: clic en Reportes expande sin cambiar URL ni contenido; recargar en `/reportes/ventas` muestra Ventas activa y Reportes expandido; `/no-existe` muestra la vista no encontrado con el menú visible y sin opción activa
 
 ### Implementation for User Story 2
 
