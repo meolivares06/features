@@ -161,10 +161,10 @@ violaciones.
 
 ### Implementation for User Story 4
 
-- [ ] T050 [P] [US4] Implementar `AngularDocumentTitle` (implementa `DocumentTitle`, único archivo que inyecta `Title`) en src/app/core/navigation/adapters/angular-document-title.ts y ligarlo a `NAV_DOCUMENT_TITLE` en src/app/core/navigation/navigation.providers.ts
-- [ ] T051 [US4] En src/app/core/navigation/store/nav-signal-store.ts, actualizar el título con la etiqueta de la opción activa cuando cambia (FR-019)
-- [ ] T052 [US4] En src/app/core/navigation/ui/shell.component.ts, mover el foco a `<main id="contenido">` tras cada navegación terminada (`afterNextRender` al cambiar `store.activeId`/URL), agregar el enlace "Saltar al contenido" y el botón "Menú" con `aria-expanded`/`aria-controls` y estado local; cerrar el menú al navegar en pantalla chica (research.md R8, R9)
-- [ ] T053 [US4] Estilos del shell en src/app/core/navigation/ui/shell.component.ts (o su `.scss`): layout menú + centro, breakpoint `48rem`, foco visible y contraste AA en estado activo (`aria-current`) y hover
+- [x] T050 [P] [US4] Implementar `AngularDocumentTitle` (implementa `DocumentTitle`, único archivo que inyecta `Title`) en src/app/core/navigation/adapters/angular-document-title.ts y ligarlo a `NAV_DOCUMENT_TITLE` en src/app/core/navigation/navigation.providers.ts
+- [x] T051 [US4] En src/app/core/navigation/store/nav-signal-store.ts, actualizar el título con la etiqueta de la opción activa cuando cambia (FR-019)
+- [x] T052 [US4] En src/app/core/navigation/ui/shell.component.ts, mover el foco a `<main id="contenido">` tras cada navegación terminada (`afterNextRender` al cambiar `store.activeId`/URL), agregar el enlace "Saltar al contenido" y el botón "Menú" con `aria-expanded`/`aria-controls` y estado local; cerrar el menú al navegar en pantalla chica (research.md R8, R9)
+- [x] T053 [US4] Estilos del shell en src/app/core/navigation/ui/shell.component.ts (o su `.scss`): layout menú + centro, breakpoint `48rem`, foco visible y contraste AA en estado activo (`aria-current`) y hover
 
 **Checkpoint**: todas las historias funcionan y cumplen accesibilidad
 
