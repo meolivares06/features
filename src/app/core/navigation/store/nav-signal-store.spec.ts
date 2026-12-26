@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import type { GroupItemConfig, NavItemConfig, PageItemConfig } from '../models/nav-item.model';
+import { NAV_DOCUMENT_TITLE } from '../ports/document-title.port';
 import { NAV_CONFIG_SOURCE } from '../ports/nav-config-source.port';
 import type { NavItemHandler } from '../ports/nav-item-handler.port';
 import { NAV_REGISTRY } from '../ports/nav-registry.port';
@@ -46,15 +47,17 @@ function setup() {
     retry: vi.fn(),
     segments: (u: string) => u.split('/').filter(Boolean),
   } satisfies Navigator;
+  const title = { set: vi.fn() };
   TestBed.configureTestingModule({
     providers: [
+      { provide: NAV_DOCUMENT_TITLE, useValue: title },
       { provide: NAV_CONFIG_SOURCE, useValue: { load: () => of(config) } },
       { provide: NAV_REGISTRY, useValue: { resolve: () => handler } },
       { provide: NAV_NAVIGATOR, useValue: navigator },
       NavSignalStore,
     ],
   });
-  return { store: TestBed.inject(NavSignalStore), url, navigator };
+  return { store: TestBed.inject(NavSignalStore), url, navigator, title };
 }
 
 describe('NavSignalStore', () => {
@@ -99,6 +102,16 @@ describe('NavSignalStore', () => {
 
     url.set('/clientes/123');
     expect(store.activeId()).toBe('clientes');
+  });
+
+  it('al cambiar la opción activa fija el título con su etiqueta', () => {
+    const { url, title } = setup();
+    TestBed.tick();
+    expect(title.set).toHaveBeenLastCalledWith('Inicio');
+
+    url.set('/reportes/ventas');
+    TestBed.tick();
+    expect(title.set).toHaveBeenLastCalledWith('Ventas');
   });
 
   it('open(node) navega a la ruta del nodo', () => {

@@ -156,8 +156,8 @@ violaciones.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T048 [P] [US4] Ampliar src/app/core/navigation/store/nav-signal-store.spec.ts con un doble de `NAV_DOCUMENT_TITLE`: al cambiar la opción activa se llama `set(label)` con la etiqueta (data-model.md `NavItemConfig.label`)
-- [ ] T049 [P] [US4] E2E de accesibilidad en e2e/navigation.a11y.spec.ts: recorrido solo con teclado (Tab, Enter, Espacio), foco en `#contenido` tras navegar, título del documento, viewport < 768 px con botón "Menú" (`aria-expanded`), y AXE con `@axe-core/playwright` sin violaciones en `/inicio`, `/reportes/ventas` y con el menú móvil abierto
+- [x] T048 [P] [US4] Ampliar src/app/core/navigation/store/nav-signal-store.spec.ts con un doble de `NAV_DOCUMENT_TITLE`: al cambiar la opción activa se llama `set(label)` con la etiqueta (data-model.md `NavItemConfig.label`)
+- [x] T049 [P] [US4] E2E de accesibilidad en e2e/navigation.a11y.spec.ts: recorrido solo con teclado (Tab, Enter, Espacio), foco en `#contenido` tras navegar, título del documento, viewport < 768 px con botón "Menú" (`aria-expanded`), y AXE con `@axe-core/playwright` sin violaciones en `/inicio`, `/reportes/ventas` y con el menú móvil abierto
 
 ### Implementation for User Story 4
 
