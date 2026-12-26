@@ -1,10 +1,12 @@
 import { inject, type Provider } from '@angular/core';
+import { AngularDocumentTitle } from './adapters/angular-document-title';
 import { HandlerRegistry } from './adapters/handler-registry';
 import { RouterNavigator } from './adapters/router-navigator';
 import { NAV_STATIC_CONFIG, StaticNavConfigSource } from './adapters/static-nav-config-source';
 import { GroupHandler } from './handlers/group.handler';
 import { PageHandler } from './handlers/page.handler';
 import type { NavItemConfig } from './models/nav-item.model';
+import { NAV_DOCUMENT_TITLE } from './ports/document-title.port';
 import { NAV_CONFIG_SOURCE } from './ports/nav-config-source.port';
 import { NAV_ITEM_HANDLERS } from './ports/nav-item-handler.port';
 import { NAV_REGISTRY } from './ports/nav-registry.port';
@@ -21,6 +23,7 @@ export function provideNavigation(config: readonly NavItemConfig[]): Provider[] 
     { provide: NAV_ITEM_HANDLERS, useClass: GroupHandler, multi: true },
     { provide: NAV_REGISTRY, useClass: HandlerRegistry },
     { provide: NAV_NAVIGATOR, useClass: RouterNavigator },
+    { provide: NAV_DOCUMENT_TITLE, useClass: AngularDocumentTitle },
     NavSignalStore,
     { provide: NAV_STORE, useFactory: (): NavStorePort => inject(NavSignalStore) },
   ];
